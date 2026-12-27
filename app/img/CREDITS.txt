@@ -1,0 +1,10 @@
+ile-jour.jpg, ile-soir.jpg, ile-nuit.jpg, news-amethia.jpg, news-soucoupe.jpg, news-minerai.jpg
+
+3D scenes rendered by Amethia with block, chest, minecart and Wither textures from
+"Trailers Vision" 4.7.0 by DiamondIsntHere and Roxtro: https://modrinth.com/resourcepack/trailers-vision
+License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Changes: the textures were placed on 3D models, lit and tinted, with Amethia's own models and letter.
+These six images are shared under the same license, CC BY 4.0.
+
+logo.png, icone.png: name and mark of Amethia, all rights reserved.
+Everything else in this folder: MIT, see LICENSE.

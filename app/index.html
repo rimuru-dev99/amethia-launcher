@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Amethia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="fond"></div>
+<div id="ombre"></div>
+<header></header>
+<div class="barre">
+  <button class="carre" id="reduire" aria-label="Réduire"><svg viewBox="0 0 11 11"><path d="M2 5h7v2H2z"/></svg></button>
+  <button class="carre" id="fermer" aria-label="Fermer"><svg viewBox="0 0 11 11"><path d="M1 1h2v1h1v1h1v1h1V3h1V2h1V1h2v2H9v1H8v1H7v1h1v1h1v1h1v2H8V9H7V8H6V7H5v1H4v1H3v1H1V8h1V7h1V6h1V5H3V4H2V3H1z"/></svg></button>
+</div>
+<aside>
+  <button id="moi" data-page="profil" data-nom="Joueur" aria-label="Joueur"><canvas id="tete" width="8" height="8"></canvas><i id="point"></i></button>
+  <nav id="onglets" role="tablist">
+    <button role="tab" data-page="jouer" data-nom="Jouer" aria-label="Jouer"><img src="img/icone.png" alt=""></button>
+    <button role="tab" data-page="news" data-nom="News" aria-label="News"><svg viewBox="0 0 13 13"><path d="M0 1h10v2h3v9H0zM2 3v2h6V3zM2 6v1h6V6zM2 8v1h6V8zM10 5v5h1V5z" fill-rule="evenodd"/></svg></button>
+    <button role="tab" data-page="boutique" data-nom="Boutique" aria-label="Boutique"><svg viewBox="0 0 13 13"><path d="M4 0h5v1h1v3h3v9H0V4h3V1h1zM5 2v2h3V2zM2 6v5h9V6z" fill-rule="evenodd"/></svg></button>
+  </nav>
+  <button id="cloche" data-nom="Dernière news" aria-label="Dernière news"><svg viewBox="0 0 13 13"><path d="M6 0h1v1h2v1h1v5h1v1h1v2H1V8h1V7h1V2h1V1h2zM5 11h3v1H7v1H6v-1H5z"/></svg><i id="neuf"></i></button>
+</aside>
+<img id="logo" src="img/logo.png" alt="Amethia">
+<main id="page-jouer" role="tabpanel">
+  <span id="badge">PvP Faction moddé</span>
+  <h1>Amethia</h1>
+  <p id="accroche">Monte ta faction, défends tes terres et prends les airs en biplan ou en soucoupe volante.</p>
+  <div class="lancer"><button id="jouer"><svg viewBox="0 0 9 11"><path d="M0 0h2v1h2v1h1v1h2v1h1v1h1v1H8v1H7v1H5v1H4v1H2v1H0z"/></svg><span id="jouer-mot">Jouer</span></button><button id="ouvrir" class="carre" aria-label="Réglages"><svg viewBox="0 0 11 11"><path d="M4 0h3v1h1v1h1V1h1v2H9v1h2v3H9v1h1v2H9V9H8v1H7v1H4v-1H3V9H2v1H1V8h1V7H0V4h2V3H1V1h1v1h1V1h1zM4 4v3h3V4z" fill-rule="evenodd"/></svg></button></div>
+  <span id="version"></span>
+  <div id="suivi" hidden><span id="suivi-mot" role="status"></span><div class="rang"><div id="jauge"><i></i></div><button id="arreter">Annuler</button></div></div>
+  <div class="cartes">
+    <section><h2>Dernières news</h2>
+      <button class="carte" id="carte-news"><img id="cn-image" alt=""><span><b id="cn-titre"></b><small id="cn-texte"></small></span></button>
+    </section>
+    <section><h2>La boutique en jeu</h2>
+      <div class="carte" id="carte-boutique">
+        <div class="objet"><img id="cb-image" alt=""><span><small id="cb-rayon"></small><b id="cb-nom"></b><strong id="cb-prix"></strong></span></div>
+        <nav><button id="avant" aria-label="Objet précédent">&lt;</button><span id="points"></span><button id="apres" aria-label="Objet suivant">&gt;</button></nav>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="mot" role="status"></div>
+
+<main id="page-news" class="cadre page" role="tabpanel" hidden>
+  <div id="liste"></div>
+  <article>
+    <small id="news-date"></small>
+    <h1 id="news-titre"></h1>
+    <div class="colonnes"><div id="news-texte"></div><img id="news-image" alt=""></div>
+  </article>
+</main>
+
+<main id="page-boutique" class="cadre page" role="tabpanel" hidden>
+  <article><h1>La boutique en jeu</h1><p class="doux">Quelques objets de la boutique, avec leur prix en argent du jeu. Pour acheter, tape /shop sur le serveur.</p><div id="rayons"></div></article>
+</main>
+
+<main id="page-profil" class="cadre page" role="tabpanel" hidden>
+  <div id="scene"><canvas id="corps" width="16" height="32"></canvas></div>
+  <div id="fiche">
+    <h1 id="p-nom"></h1>
+    <p id="p-texte"></p>
+    <div class="actions"><button class="gros" id="connecter">Se connecter avec Microsoft</button><button class="gros sobre" id="annuler" hidden>Annuler</button><button class="gros sobre" id="deconnecter" hidden>Se déconnecter</button></div>
+    <p id="p-souci" role="alert"></p>
+  </div>
+</main>
+
+<div id="voile" hidden>
+  <section class="cadre" id="reglages" role="dialog" aria-label="Réglages">
+    <header><h1>Réglages</h1><button class="carre" id="fin" aria-label="Fermer les réglages"><svg viewBox="0 0 11 11"><path d="M1 1h2v1h1v1h1v1h1V3h1V2h1V1h2v2H9v1H8v1H7v1h1v1h1v1h1v2H8V9H7V8H6V7H5v1H4v1H3v1H1V8h1V7h1V6h1V5H3V4H2V3H1z"/></svg></button></header>
+    <h3>Apparence</h3>
+    <div class="ligne"><span>Police</span><div class="choix" data-cle="police"><button data-v="montserrat">Montserrat</button><button data-v="bloc">Gros pixels</button><button data-v="simple">Simple</button></div></div>
+    <div class="ligne"><span>Thème</span><div class="choix" data-cle="theme"><button data-v="sombre">Sombre</button><button data-v="clair">Clair</button></div></div>
+    <div class="ligne"><span>Fond</span><div class="choix fonds" data-cle="fond"><button data-v="ile-jour">Jour</button><button data-v="ile-soir">Soir</button><button data-v="ile-nuit">Nuit</button></div></div>
+    <h3>Jeu</h3>
+    <div class="ligne"><label for="ram">Mémoire</label><input type="range" id="ram" min="2" max="8" step="1"><b id="ram-mot"></b></div>
+    <div class="ligne"><span>Au lancement</span><div class="choix" data-cle="lance"><button data-v="reduire">Réduire</button><button data-v="fermer">Fermer</button><button data-v="garder">Garder ouvert</button></div></div>
+    <p class="doux" id="mentions">Amethia n'est pas un produit officiel de Minecraft. Il n'est ni approuvé par Mojang ou Microsoft, ni lié à eux.</p>
+    <p class="doux" id="credits">Fonds : rendus 3D d'Amethia avec les textures de <a href="https://modrinth.com/resourcepack/trailers-vision" target="_blank" rel="noopener">Trailers Vision</a>, par DiamondIsntHere et Roxtro (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "name": "amethia-launcher",
+  "productName": "Amethia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Launcher libre du serveur Minecraft Amethia",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "installeur": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Amethia",
+  "build": {
+    "appId": "fr.amethia.launcher",
+    "productName": "Amethia",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "compte.js",
+      "jeu.js",
+      "officiel.js",
+      "config.json",
+      "icone-profil.txt",
+      "app/**/*",
+      "LICENSE"
+    ],
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "app/img/icone.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Amethia-Installation.exe",
+      "createDesktopShortcut": true,
+      "shortcutName": "Amethia",
+      "language": "1036",
+      "installerLanguages": [
+        "fr_FR"
+      ],
+      "deleteAppDataOnUninstall": false
+    },
+    "copyright": "MIT, Amethia"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}
