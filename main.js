@@ -7,7 +7,7 @@ let fenetre;
 function ouvrir() {
   fenetre = new BrowserWindow({
     width: 1280, height: 720, useContentSize: true, resizable: false, maximizable: false, frame: false, show: false,
-    backgroundColor: "#17151d", title: "Amethia", icon: path.join(__dirname, "app", "img", "icone.png"),
+    backgroundColor: "#17151d", title: "Zenium", icon: path.join(__dirname, "app", "img", "icone.png"),
     webPreferences: {preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true}
   });
   // La page est locale : elle ne part jamais ailleurs, et les liens s'ouvrent dans le navigateur.
@@ -52,7 +52,7 @@ else {
       if (r.erreur) return r;
       let p;
       try { p = officiel.poser({fabric: r.fabric, dossier: r.dossier, ram}, await officiel.ouvert()); }
-      catch (e) { return {erreur: "Impossible d'ajouter le profil Amethia au launcher Minecraft.", detail: e.stack}; }
+      catch (e) { return {erreur: "Impossible d'ajouter le profil Zenium au launcher Minecraft.", detail: e.stack}; }
       if (p.erreur) return p;
       envoyer("avance", {etape: "Ouverture du launcher Minecraft"});
       officiel.ouvrir(ou);

@@ -1,9 +1,9 @@
 {
   "name": "amethia-launcher",
   "productName": "Amethia",
-  "version": "0.1.0",
+  "version": "0.3.1",
   "private": true,
-  "description": "Launcher libre du serveur Minecraft Amethia",
+  "description": "Launcher libre du serveur Minecraft Zenium",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -42,9 +42,9 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "artifactName": "Amethia-Installation.exe",
+      "artifactName": "Zenium-Installation.exe",
       "createDesktopShortcut": true,
-      "shortcutName": "Amethia",
+      "shortcutName": "Zenium",
       "language": "1036",
       "installerLanguages": [
         "fr_FR"

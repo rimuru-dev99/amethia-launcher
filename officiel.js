@@ -14,7 +14,7 @@ module.exports = function creer({minecraft, icone}) {
     // Renvoie false si tout était déjà en place.
     poser({fabric, dossier, ram}, ouvert) {
       const version = path.join(minecraft, "versions", fabric.id, fabric.id + ".json");
-      const voulu = {name: "Amethia", type: "custom", lastVersionId: fabric.id, gameDir: dossier, icon: icone, javaArgs: `-Xmx${ram}G -XX:+UseZGC -XX:+UseCompactObjectHeaders -XX:+UseStringDeduplication`};
+      const voulu = {name: "Zenium", type: "custom", lastVersionId: fabric.id, gameDir: dossier, icon: icone, javaArgs: `-Xmx${ram}G -XX:+UseZGC -XX:+UseCompactObjectHeaders -XX:+UseStringDeduplication`};
       const aFaire = [];
       for (const f of fiches()) {
         let d = {profiles: {}, settings: {}, version: 3};

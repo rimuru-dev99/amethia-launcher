@@ -13,7 +13,7 @@ Every release has to be approved by hand before it is signed. Everyone on the te
 
 ## What is signed
 
-Only the installer and the program built from this repository by GitHub Actions. The Amethia mod is a separate, closed-source download: it is not part of the installer and is never signed with this certificate.
+Only the installer and the program built from this repository by GitHub Actions. The Zenium mod is a separate, closed-source download: it is not part of the installer and is never signed with this certificate.
 
 ## Privacy
 
