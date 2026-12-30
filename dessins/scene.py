@@ -165,10 +165,10 @@ def crystal(r,f,H,s=1):
             if t>0: cross(q,x+a,y+c,z+t,cl)
             elif d==3: block(q,x+a,y+c,z-.96,mat(b('calcite')))
     q.done('crystal')
-# --- the letter: the A of the user's logo, every pixel raised
-im=bpy.data.images.load(D_+'/textures/lettre.png'); iw,ih=im.size; px=list(im.pixels); am=mat(D_+'/textures/lettre.png',glow=.22,rough=.4)
+# --- the letter: the Z of the logo, every pixel raised
+im=bpy.data.images.load(D_+'/textures/lettre.png'); iw,ih=im.size; px=list(im.pixels); am=mat(D_+'/textures/lettre.png',glow=.1,rough=.4)
 on=lambda i,j:0<=i<32 and 0<=j<32 and px[((ih-1-(16+j))*iw+i)*4+3]>.5
-lx,ly=at(11.3,-2.6); e=15.5/32; TH=3.6; q=M(); X0,Y0=lx-16*e,ly+16*e
+lx,ly=at(11.3,-3.4); e=15.5/32; TH=3.6; q=M(); X0,Y0=lx-16*e,ly+16*e
 def uvq(u,v): a,c,d,f=(u+.02)/iw,(u+.98)/iw,1-(v+.98)/ih,1-(v+.02)/ih; return [(a,d),(c,d),(c,f),(a,f)]
 def flat(name,col):
     m=bpy.data.materials.new(name); m.use_nodes=True; n=next(x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED'); n.inputs['Base Color'].default_value=(*col,1); n.inputs['Roughness'].default_value=.6; return m
@@ -191,9 +191,10 @@ while todo:
         k=(i+a,j+c)
         if -4<=k[0]<36 and -4<=k[1]<36 and k not in base and k not in seen: seen.add(k); todo.append(k)
 base|={(i,j) for i in range(-3,35) for j in range(-3,35) if (i,j) not in seen}
-raised(base,0,.55,None,False); raised(full,.55,TH,am,True); q.done('letter')
-for i in range(-8,9):
-    for j in range(-8,9): busy.add((int(lx)+i,int(ly)+j))
+raised(base,0,.55,None,False); raised(full,.55,TH,am,True); q.done('letter').matrix_world=Matrix.Translation((lx,ly,0))@Matrix.Rotation(D(-45),4,'Z')@Matrix.Translation((-lx,-ly,0))
+for i in range(-13,14):
+    for j in range(-13,14):
+        if abs((i-j)*r2)<9.8 and abs((i+j)*r2)<9.8: busy.add((int(lx)+i,int(ly)+j))
 wither(3.2,7.5,6.6,160,3.5)
 x,y=[int(v) for v in at(9,14.5)]; q=M(); tn=(mat(b('tnt_top')),mat(b('tnt_side')),mat(b('tnt_bottom'))); block(q,x,y,h(x,y),*tn,s=3); block(q,x+3.4,y+.3,h(x,y),*tn,s=2); block(q,x+.5,y+.4,h(x,y)+3,*tn,s=2); q.done('tnt'); hold(x+1,y+1,3)
 x,y=at(16,10.5); hold(x,y,2); chest(16,10.5,h(x,y),-45,3,42)
@@ -242,5 +243,5 @@ if PCT==100:
     en,co,ro,sky,st,gl=LOOK['jour']; s.energy=en; s.color=co; o.rotation_euler=[D(v) for v in ro]; bg[0].default_value=(*sky,1); bg[1].default_value=st
     for m,v in glow.items(): v.default_value=g0[m]*gl
     sc.render.resolution_x=800; sc.render.resolution_y=600; centre=c.location.copy(); droite=Vector((r2,-r2,0)); haut=c.rotation_euler.to_matrix()@Vector((0,1,0))
-    for n,x,y,z in (('news-amethia',11,-1.5,24),('news-soucoupe',-2.6,10.8,11),('news-minerai',-12,4.6,14)):
+    for n,x,y,z in (('news-amethia',11.3,-1,25),('news-soucoupe',-2.6,10.8,11),('news-minerai',-12,4.6,14)):
         cam.ortho_scale=z; c.location=centre+droite*x+haut*y; shot(n)

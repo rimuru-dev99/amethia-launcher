@@ -1,4 +1,4 @@
-"""Dessine la lettre du fond, l'épée et les objets de la boutique. Les blocs viennent du pack Trailers Vision.
+"""Dessine l'épée et les objets de la boutique. Les blocs viennent du pack Trailers Vision.
 Usage : python dessins/textures.py   (demande Pillow)"""
 import random,os
 from PIL import Image
@@ -20,49 +20,7 @@ def dessin(chemin,lignes,pal):
             if c in pal: im.putpixel((x,y),hx(pal[c]))
     im.save(chemin); return im
 dessin(T+'epee.png',['............kkkk','...........kaabk','..........kaabck','.........kaabck.','........kaabck..','.......kaabck...','......kaabck....','.kk..kaabck.....','.kgkkaabck......','..kgkabck.......','..kggkck........','...kggk.........','..kmkggkk.......','.kmk.kkggk......','kmk....kk.......','kk..............'],{'k':'2a1740','a':'e6ccff','b':'b98af2','c':'8a55cf','g':'f2c94c','m':'6b4a34'})
-# la lettre : un A dessiné sur une grille de 8, posé en bas ; les côtés sombres en haut
-# (la forme vient du logo d'Amethia)
-A=['......XXXXXXXXXXXXXXXXXXXX......',
-   '......XXXXXXXXXXXXXXXXXXXX......',
-   '......XXXXXXXXXXXXXXXXXXXX......',
-   '......XXXXXXXXXXXXXXXXXXXX......',
-   '......XXXXXXXXXXXXXXXXXXXX......',
-   '......XXXXXXXXXXXXXXXXXXXX......',
-   'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-   'XXXXXXXXX.....XXXX.....XXXXXXXXX',
-   'XXXXXXXXX.....XXXX.....XXXXXXXXX',
-   'XXXXXXXXX.....XXXX.....XXXXXXXXX',
-   'XXXXXXXXX.....XXXX.....XXXXXXXXX',
-   'XXXXXXXXX.....XXXX.....XXXXXXXXX',
-   'XXXXXXXXXXXXX......XXXXXXXXXXXXX',
-   'XXXXXXXXXXXXX......XXXXXXXXXXXXX',
-   'XXXXXXXXXXX..........XXXXXXXXXXX',
-   'XXXXXXXXXXX..........XXXXXXXXXXX',
-   'XXXXXXXXXXX..........XXXXXXXXXXX',
-   'XXXXXXXXXXX..........XXXXXXXXXXX',
-   'XXXXXXXXXXX..........XXXXXXXXXXX',
-   'XXXXXXXXXXX...XXXX...XXXXXXXXXXX',
-   'XXXXXXXXXXX...XXXX...XXXXXXXXXXX',
-   'XXXXXXXXXXX...XXXX...XXXXXXXXXXX',
-   'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-   'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-   'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-   'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-   'XXXXXXXX................XXXXXXXX',
-   'XXXXXXXX................XXXXXXXX',
-   'XXXXXXXX................XXXXXXXX',
-   'XXXXXXXX................XXXXXXXX',
-   'XXXXXXXX................XXXXXXXX',
-   'XXXXXXXX................XXXXXXXX']
-R=random.Random(12); cr=['8a55cf','7a48bd','9b68dd','6a3cab','b98af2','e2c4ff']; im=Image.new('RGBA',(32,48))
-def bloc(x,y,c): im.putpixel((x,y),hx(c))
-G=[[R.choices(range(6),[6,5,5,4,2,1])[0] for _ in range(16)] for _ in range(16)]
-for y in range(32):
-    for x in range(32):
-        if A[y][x]=='X': bloc(x,16+y,cr[G[y//2][x//2]])
-for y in range(16):
-    for x in range(32): bloc(x,y,['4d2a80','43246f','5a3392','3a1f61'][G[y][x%16]%4])
-im.save(T+'lettre.png')
+# la lettre du fond (textures/lettre.png) est lue sur le Z du logo : elle n'est pas dessinée ici
 # les objets de la boutique
 ING=['................','................','................','................','.........kkkk...','.......kkaaabk..','.....kkaaabbbck.','...kkaaabbbccck.','..kaaabbbccccdk.','..kabbbccccddk..','..kcbccccddkk...','..kccccddkk.....','...kccdkk.......','....kkk.........','................','................']
 dessin(APP+'amethyst_ingot.png',ING,{'k':'2a1740','a':'e6ccff','b':'b98af2','c':'8a55cf','d':'5f349b'})
