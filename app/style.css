@@ -43,7 +43,7 @@ aside svg{width:39px;height:39px;fill:currentColor;shape-rendering:crispEdges}
 #cloche svg{width:33px;height:33px}
 aside button::before{content:attr(data-nom);position:absolute;left:calc(100% + 30px);top:50%;transform:translateY(-50%);padding:8px 12px;background:var(--rail);color:var(--encre);border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
 aside button:not(.oui):hover::before,aside button:focus-visible::before{opacity:1}
-#logo{position:fixed;right:32px;top:64px;width:291px;height:55.9px;pointer-events:none}
+#logo{position:fixed;right:32px;top:64px;width:264px;height:59.6px;pointer-events:none}
 #page-jouer{position:fixed;left:240px;top:150px;width:600px;color:#fff}
 #badge{display:inline-block;padding:6px 12px;border:2px solid rgba(255,255,255,.85);border-radius:8px}
 #page-jouer h1{font:88px/92px var(--titre);margin:8px 0 6px;text-transform:uppercase}

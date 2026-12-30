@@ -30,8 +30,8 @@ document.querySelectorAll(".choix").forEach(c => c.addEventListener("click", e =
 $("#ram").addEventListener("input", e => changer("ram", Number(e.target.value)));
 
 const ACTUS = [
-  {date: "26 décembre 2026", titre: "Amethia 2.0", image: "amethia", texte: "Factions, métiers, rangs, quêtes et marché : tous les écrans du mod sont refaits.",
-    suite: ["Crée ta faction, prends des terres sur la carte et grimpe dans le classement.", "Cinq métiers t'attendent : mineur, farmer, bûcheron, hunter et forgeron.", "En jeu, la touche M ouvre le menu."]},
+  {date: "30 décembre 2026", titre: "ZeniumMod 6.1.1", image: "amethia", texte: "Avion de chasse, avion de ligne, montures, bombes et nouveaux minerais. Avec le chat vocal.",
+    suite: ["Dans Multijoueur, ajoute le serveur 162.19.252.254.", "Crée ta faction, prends des terres sur la carte et grimpe dans le classement.", "Cinq métiers t'attendent : mineur, farmer, bûcheron, hunter et forgeron.", "En jeu, la touche M ouvre le menu."]},
   {date: "26 décembre 2026", titre: "La soucoupe volante", image: "soucoupe", texte: "Quatre places, deux canons laser et un rayon qui fait monter les joueurs et les villageois.",
     suite: ["Espace pour monter, C pour descendre, clic gauche pour tirer.", "Q allume le rayon, V dépose tout le monde. Les autres créatures peuvent être transportées sous la soucoupe."]},
   {date: "26 décembre 2026", titre: "Minerai d'améthyste", image: "minerai", texte: "Outils, armure et hammer 3x3. Cherche-le dans les grottes, avec une pioche en fer.",
@@ -133,7 +133,7 @@ function bouton() {
   $("#suivi").hidden = !enCours;
   $("#version").hidden = enCours;
   const v = etatJeu.installee || etatJeu.enLigne;
-  $("#version").textContent = "Minecraft 26.3" + (v ? " - AmethiaMod " + v : "") + (maj ? " - la " + etatJeu.enLigne + " est disponible" : "");
+  $("#version").textContent = "Minecraft 26.3" + (v ? " - ZeniumMod " + v : "") + (maj ? " - la " + etatJeu.enLigne + " est disponible" : "");
 }
 function avancer({etape, fait, total}) {
   const pct = total ? Math.min(100, Math.floor(fait / total * 100)) : 0;
@@ -157,7 +157,7 @@ async function lancerJeu() {
   if (r.version) etatJeu = {...etatJeu, installee: r.version};
   bouton();
   if (r.connexion) { compte = null; afficher(); demanderCompte(); }
-  else if (r.officiel) dire((r.note ? r.note + " " : "") + "Dans le launcher Minecraft, choisis le profil « Amethia », puis clique sur Jouer.", 30000);
+  else if (r.officiel) dire((r.note ? r.note + " " : "") + "Dans le launcher Minecraft, choisis le profil « Zenium », puis clique sur Jouer.", 30000);
   else if (r.erreur || r.note) dire(r.erreur || r.note, 9000);
 }
 $("#arreter").onclick = () => window.fenetre.arreter();
@@ -202,7 +202,7 @@ function afficher() {
   $("#point").classList.toggle("la", Boolean(compte));
   $("#moi").dataset.nom = compte ? compte.nom : "Se connecter";
   $("#p-nom").textContent = compte ? compte.nom : occupe ? "Connexion en cours" : "Ton compte Minecraft";
-  $("#p-texte").textContent = compte ? "Tu es connecté avec ton compte Minecraft. Ton rang, ta faction et tes stats s'afficheront ici quand le serveur sera ouvert."
+  $("#p-texte").textContent = compte ? "Tu es connecté avec ton compte Minecraft. Ton rang, ta faction et tes stats sont dans le jeu, avec la touche M."
     : occupe ? "Continue dans ton navigateur : la page de Microsoft vient de s'ouvrir."
     : "Connecte-toi avec le compte Microsoft qui possède Minecraft Java. Ton mot de passe se tape sur le site de Microsoft, le launcher ne le voit jamais." + (etatJeu.officiel ? " Si la connexion n'est pas encore autorisée, clique quand même sur Jouer : le launcher Minecraft officiel prendra le relais." : "");
   $("#connecter").hidden = Boolean(compte) || occupe;
