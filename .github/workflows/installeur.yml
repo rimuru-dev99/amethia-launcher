@@ -21,7 +21,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: installeur
-          path: dist/Amethia-Installation.exe
+          path: dist/Zenium-Installation.exe
           if-no-files-found: error
 
   publier:
@@ -36,7 +36,7 @@ jobs:
         with:
           name: installeur
       - run: |
-          gh release upload "$GITHUB_REF_NAME" Amethia-Installation.exe --clobber --repo "$GITHUB_REPOSITORY" ||
-          gh release create "$GITHUB_REF_NAME" Amethia-Installation.exe --draft --generate-notes --repo "$GITHUB_REPOSITORY"
+          gh release upload "$GITHUB_REF_NAME" Zenium-Installation.exe --clobber --repo "$GITHUB_REPOSITORY" ||
+          gh release create "$GITHUB_REF_NAME" Zenium-Installation.exe --draft --generate-notes --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
